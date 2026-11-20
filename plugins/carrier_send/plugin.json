@@ -2,7 +2,7 @@
   "name": "Voxboy",
   "manufacturer": "Stampman3000",
   "uid": "VXBY",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "kind": "effect",
   "category": "Effect",
   "numInputs": 2,
