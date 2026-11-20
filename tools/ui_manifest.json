@@ -1,0 +1,614 @@
+{
+  "vocoder": {
+    "page1": {
+      "controls": [
+        {
+          "param": 2,
+          "id": "source",
+          "cx": 104,
+          "cy": 258,
+          "w": 66,
+          "h": 66,
+          "strip": "knob_rol_4way.png",
+          "frames": 4,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 3,
+          "id": "bus",
+          "cx": 242,
+          "cy": 258,
+          "w": 66,
+          "h": 66,
+          "strip": "knob_rol_4way.png",
+          "frames": 4,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 4,
+          "id": "bands",
+          "cx": 388,
+          "cy": 258,
+          "w": 66,
+          "h": 66,
+          "strip": "knob_rol_4way.png",
+          "frames": 4,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 5,
+          "id": "formant",
+          "cx": 522,
+          "cy": 258,
+          "w": 66,
+          "h": 66,
+          "strip": "knob_rol_pot.png",
+          "frames": 65,
+          "bipolar": true,
+          "is_fader": false
+        },
+        {
+          "param": 6,
+          "id": "focus",
+          "cx": 656,
+          "cy": 258,
+          "w": 66,
+          "h": 66,
+          "strip": "knob_rol_pot.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 13,
+          "id": "mod_gate",
+          "cx": 804,
+          "cy": 258,
+          "w": 66,
+          "h": 66,
+          "strip": "knob_rol_pot.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 14,
+          "id": "stereo",
+          "cx": 928,
+          "cy": 258,
+          "w": 66,
+          "h": 66,
+          "strip": "knob_rol_pot.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 0,
+          "id": "output",
+          "cx": 1123,
+          "cy": 258,
+          "w": 72,
+          "h": 72,
+          "strip": "knob_rol_big_pot.png",
+          "frames": 65,
+          "bipolar": true,
+          "is_fader": false
+        },
+        {
+          "param": 11,
+          "id": "mod_drive",
+          "cx": 104,
+          "cy": 478,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_std.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 12,
+          "id": "mod_comp",
+          "cx": 242,
+          "cy": 478,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_std.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 7,
+          "id": "tilt",
+          "cx": 388,
+          "cy": 478,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_std.png",
+          "frames": 65,
+          "bipolar": true,
+          "is_fader": true
+        },
+        {
+          "param": 8,
+          "id": "attack",
+          "cx": 522,
+          "cy": 478,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_std.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 9,
+          "id": "release",
+          "cx": 656,
+          "cy": 478,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_std.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 10,
+          "id": "sibilance",
+          "cx": 804,
+          "cy": 478,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_orange.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 15,
+          "id": "ensemble",
+          "cx": 928,
+          "cy": 478,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_teal.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 1,
+          "id": "wet",
+          "cx": 1123,
+          "cy": 478,
+          "w": 54,
+          "h": 144,
+          "strip": "fader_vp_master.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        }
+      ],
+      "meters": [
+        {
+          "param": 26,
+          "id": "meter_00",
+          "cx": 376,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 27,
+          "id": "meter_01",
+          "cx": 420,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 28,
+          "id": "meter_02",
+          "cx": 464,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 29,
+          "id": "meter_03",
+          "cx": 508,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 30,
+          "id": "meter_04",
+          "cx": 552,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 31,
+          "id": "meter_05",
+          "cx": 596,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 32,
+          "id": "meter_06",
+          "cx": 640,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 33,
+          "id": "meter_07",
+          "cx": 684,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 34,
+          "id": "meter_08",
+          "cx": 728,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 35,
+          "id": "meter_09",
+          "cx": 772,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 36,
+          "id": "meter_10",
+          "cx": 816,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        },
+        {
+          "param": 37,
+          "id": "meter_11",
+          "cx": 860,
+          "cy": 57,
+          "w": 30,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        }
+      ],
+      "leds": [
+        {
+          "param": 39,
+          "id": "led_mod",
+          "cx": 310,
+          "cy": 100,
+          "w": 22,
+          "h": 22,
+          "strip": "led_mod_4.png",
+          "frames": 4
+        },
+        {
+          "param": 38,
+          "id": "led_link",
+          "cx": 1222,
+          "cy": 34,
+          "w": 22,
+          "h": 22,
+          "strip": "led_link_4.png",
+          "frames": 4
+        }
+      ],
+      "labels": [
+        {
+          "param": 41,
+          "id": "stat_info",
+          "x": 46,
+          "y": 76,
+          "w": 232,
+          "h": 32,
+          "size": 17,
+          "color": "ffeee7d6"
+        },
+        {
+          "param": 40,
+          "id": "stat_link",
+          "x": 918,
+          "y": 58,
+          "w": 314,
+          "h": 48,
+          "size": 21,
+          "color": "ff42d48c"
+        }
+      ]
+    },
+    "page2": {
+      "controls": [
+        {
+          "param": 16,
+          "id": "car_mode",
+          "cx": 166,
+          "cy": 248,
+          "w": 78,
+          "h": 78,
+          "strip": "knob_rol_5way_big.png",
+          "frames": 5,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 17,
+          "id": "car_root",
+          "cx": 404,
+          "cy": 248,
+          "w": 78,
+          "h": 78,
+          "strip": "knob_rol_12way_big.png",
+          "frames": 12,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 18,
+          "id": "car_oct",
+          "cx": 642,
+          "cy": 248,
+          "w": 78,
+          "h": 78,
+          "strip": "knob_rol_5way_big.png",
+          "frames": 5,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 24,
+          "id": "car_hp",
+          "cx": 900,
+          "cy": 248,
+          "w": 78,
+          "h": 78,
+          "strip": "knob_rol_big_pot.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 25,
+          "id": "car_lp",
+          "cx": 1124,
+          "cy": 248,
+          "w": 78,
+          "h": 78,
+          "strip": "knob_rol_big_pot.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 19,
+          "id": "car_detune",
+          "cx": 166,
+          "cy": 472,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_std.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 20,
+          "id": "car_bright",
+          "cx": 404,
+          "cy": 472,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_std.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 21,
+          "id": "car_level",
+          "cx": 642,
+          "cy": 472,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_teal.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 22,
+          "id": "car_drive",
+          "cx": 900,
+          "cy": 472,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_orange.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 23,
+          "id": "enhance",
+          "cx": 1124,
+          "cy": 472,
+          "w": 44,
+          "h": 136,
+          "strip": "fader_vp_orange.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        }
+      ],
+      "meters": [],
+      "leds": [],
+      "labels": [
+        {
+          "param": 41,
+          "id": "stat_info_p2",
+          "x": 650,
+          "y": 28,
+          "w": 248,
+          "h": 40,
+          "size": 17,
+          "color": "ffeee7d6"
+        },
+        {
+          "param": 40,
+          "id": "stat_link_p2",
+          "x": 922,
+          "y": 28,
+          "w": 310,
+          "h": 40,
+          "size": 19,
+          "color": "ff42d48c"
+        }
+      ]
+    }
+  },
+  "carrier_send": {
+    "page1": {
+      "controls": [
+        {
+          "param": 1,
+          "id": "send_bus",
+          "cx": 166,
+          "cy": 344,
+          "w": 92,
+          "h": 92,
+          "strip": "knob_rol_4way_xl.png",
+          "frames": 4,
+          "bipolar": false,
+          "is_fader": false
+        },
+        {
+          "param": 2,
+          "id": "send_mon",
+          "cx": 382,
+          "cy": 344,
+          "w": 66,
+          "h": 96,
+          "strip": "rocker_vp_2way.png",
+          "frames": 2,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 0,
+          "id": "send_gain",
+          "cx": 646,
+          "cy": 344,
+          "w": 54,
+          "h": 164,
+          "strip": "fader_vp_master.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 3,
+          "id": "send_tilt",
+          "cx": 878,
+          "cy": 344,
+          "w": 54,
+          "h": 164,
+          "strip": "fader_vp_teal.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        },
+        {
+          "param": 4,
+          "id": "send_drive",
+          "cx": 1110,
+          "cy": 344,
+          "w": 54,
+          "h": 164,
+          "strip": "fader_vp_orange.png",
+          "frames": 65,
+          "bipolar": false,
+          "is_fader": true
+        }
+      ],
+      "leds": [
+        {
+          "param": 6,
+          "id": "led_tx",
+          "cx": 1084,
+          "cy": 68,
+          "w": 26,
+          "h": 26,
+          "strip": "led_tx_3.png",
+          "frames": 3
+        },
+        {
+          "param": 5,
+          "id": "meter_tx",
+          "cx": 1178,
+          "cy": 56,
+          "w": 36,
+          "h": 64,
+          "strip": "meter_bar_8.png",
+          "frames": 8
+        }
+      ],
+      "labels": [
+        {
+          "param": 7,
+          "id": "send_stat",
+          "x": 632,
+          "y": 34,
+          "w": 400,
+          "h": 56,
+          "size": 23,
+          "color": "ff42d48c"
+        }
+      ]
+    }
+  }
+}

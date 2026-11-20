@@ -1,0 +1,14 @@
+{
+  "name": "Voxman",
+  "manufacturer": "Stampman3000",
+  "uid": "VXMN",
+  "version": "2.0.0",
+  "kind": "effect",
+  "category": "Effect",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "description": "Voxman — 8/12/16/20-band 4-pole TPT vocoder with lock-free Voxboy carrier sidechain, sibilance clarity, formant shift, internal string/chord carrier, and BBD ensemble chorus.",
+  "file32": "VST/voxman-arm32.so",
+  "file64": "VST/voxman-arm64.so",
+  "license": "MIT"
+}
