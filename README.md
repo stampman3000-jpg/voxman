@@ -1,5 +1,11 @@
 # Voxman & Voxboy — Vocoder Suite for Akai MPC (v1.0.0)
 
+[![MPC Plugins](https://mpcplugins.github.io/badge/voxman.svg)](https://thediskking.com/plugins/voxman/)
+[![MPC Plugins](https://mpcplugins.github.io/badge/voxboy.svg)](https://thediskking.com/plugins/voxboy/)
+
+![Voxman](screenshots/voxman.png)
+![Voxboy](screenshots/voxboy.png)
+
 **Voxman** (`UID: VXMN`) is an **8 / 12 / 16 / 20-band 4-pole TPT vocoder**, paired with **Voxboy** (`UID: VXBY`), a lock-free **float32 sidechain carrier transmitter** for Akai MPC Standalone (32-bit ARM32 & 64-bit ARM64, MPC OS 3.10.1+), built on the official Akai MPC Plugin Builder SDK.
 
 Licensed under the **MIT License** — see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
