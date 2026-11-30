@@ -2,6 +2,7 @@
 
 [![MPC Plugins](https://mpcplugins.github.io/badge/voxman.svg)](https://thediskking.com/plugins/voxman/)
 [![MPC Plugins](https://mpcplugins.github.io/badge/voxboy.svg)](https://thediskking.com/plugins/voxboy/)
+[![CI](https://github.com/stampman3000-jpg/voxman/actions/workflows/ci.yml/badge.svg)](https://github.com/stampman3000-jpg/voxman/actions/workflows/ci.yml)
 
 ![Voxman](screenshots/voxman.png)
 ![Voxboy](screenshots/voxboy.png)
