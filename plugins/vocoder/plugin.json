@@ -2,7 +2,7 @@
   "name": "Voxman",
   "manufacturer": "Stampman3000",
   "uid": "VXMN",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "effect",
   "category": "Effect",
   "numInputs": 2,

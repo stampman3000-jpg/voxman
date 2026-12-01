@@ -285,24 +285,12 @@ def main():
                 },
             ],
         },
-        "Program Mode Q-Links": {
-            "Q-Link 1": 1,   # Wet/Dry
-            "Q-Link 2": 5,   # Formant
-            "Q-Link 3": 6,   # Focus/Q
-            "Q-Link 4": 10,  # Sibilance
-            "Q-Link 5": 15,  # Ensemble
-            "Q-Link 6": 7,   # Tilt
-            "Q-Link 7": 8,   # Attack
-            "Q-Link 8": 9,   # Release
-            "Q-Link 9": 2,   # Source
-            "Q-Link 10": 3,  # Send Bus
-            "Q-Link 11": 4,  # Bands
-            "Q-Link 12": 11, # Mod Drive
-            "Q-Link 13": 16, # Int Carrier Mode
-            "Q-Link 14": 17, # Root Note
-            "Q-Link 15": 14, # Stereo
-            "Q-Link 16": 0,  # Output
-        },
+        "Program Mode Q-Links": make_qlink_dict([
+            [1, 5, 6, 10],   # Wet/Dry, Formant, Focus/Q, Sibilance
+            [15, 7, 8, 9],   # Ensemble, Tilt, Attack, Release
+            [2, 3, 4, 11],   # Source, Send Bus, Bands, Mod Drive
+            [16, 17, 14, 0], # Int Carrier Mode, Root Note, Stereo, Output
+        ]),
     }
 
     with open(os.path.join(VOC_SKIN, "TUI.json"), "w", encoding="utf-8") as fh:
@@ -336,14 +324,12 @@ def main():
                 }
             ],
         },
-        "Program Mode Q-Links": {
-            "Q-Link 1": 1,
-            "Q-Link 2": 2,
-            "Q-Link 3": 0,
-            "Q-Link 4": 3,
-            "Q-Link 5": 4,
-            **{f"Q-Link {i}": -1 for i in range(6, 17)},
-        },
+        "Program Mode Q-Links": make_qlink_dict([
+            [0, 1, 2, 3],     # Send Gain, Send Bus, Track Out (Thru/Mute), Tilt
+            [4, -1, -1, -1],  # Drive
+            [-1, -1, -1, -1],
+            [-1, -1, -1, -1],
+        ]),
     }
 
     with open(os.path.join(SEND_SKIN, "TUI.json"), "w", encoding="utf-8") as fh:

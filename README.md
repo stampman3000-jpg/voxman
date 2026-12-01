@@ -1,4 +1,4 @@
-# Voxman & Voxboy — Vocoder Suite for Akai MPC (v1.0.0)
+# Voxman & Voxboy — Vocoder Suite for Akai MPC (v1.0.1)
 
 [![MPC Plugins](https://mpcplugins.github.io/badge/voxman.svg)](https://thediskking.com/plugins/voxman/)
 [![MPC Plugins](https://mpcplugins.github.io/badge/voxboy.svg)](https://thediskking.com/plugins/voxboy/)
@@ -35,6 +35,26 @@ Licensed under the **MIT License** — see [LICENSE](LICENSE) and [NOTICE.md](NO
 | 20-Band External + Ensemble Chorus | 320.8 µs | **11.1%** |
 | 16-Band Internal VP Strings + Chorus | 291.6 µs | **10.1%** |
 | 20-Band Both (Ext + Int Chord) + Chorus | 342.7 µs | **11.8%** |
+
+## Q-Links
+
+On the MPC One, the Q-Link button cycles four columns. In Program Mode, the four knobs follow the listed order within each bank.
+
+### Voxman Program Mode
+
+1. **Voice** — Wet/Dry, Formant, Focus/Q, Sibilance
+2. **Shape** — Ensemble, Tilt, Attack, Release
+3. **Routing** — Source, Send Bus, Bands, Mod Drive
+4. **Carrier / Output** — Int Carrier Mode, Root Note, Stereo, Output
+
+### Voxboy Program Mode
+
+1. **Send** — Send Gain, Send Bus, Track Out (Thru/Mute), Brighten (Tilt)
+2. **Drive** — Harmonics on the first knob
+3. **Unassigned**
+4. **Unassigned**
+
+Screen Mode follows the active tab or sub-tab. Version 1.0.1 preserves parameter indices and the sound of existing presets and projects.
 
 ## Building & Testing
 ```bash

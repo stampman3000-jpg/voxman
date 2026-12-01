@@ -85,7 +85,7 @@ public:
         info.name         = "Voxman";
         info.vendor       = "Stampman3000";
         info.uniqueId     = MPC_FOURCC ('V', 'X', 'M', 'N');
-        info.version      = 1000;
+        info.version      = 1001;
         info.isInstrument = false;
         info.numInputs    = 2;
         info.numOutputs   = 2;

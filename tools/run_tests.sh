@@ -7,6 +7,9 @@ MPC_SDK="${MPC_SDK:-}"
 TMP="$ROOT/build_tests"
 mkdir -p "$TMP"
 
+echo "== Q-Link map validation =="
+python3 "$ROOT/tests/test_qlinks.py"
+
 echo "== 1/4: DSP Tonal Selectivity, Sibilance, Internal Carrier & Ring Link Suite =="
 clang++ -std=c++17 -O2 -Wall -Wextra "$ROOT/tests/test_vocoder_dsp.cpp" -o "$TMP/test_vocoder_dsp"
 "$TMP/test_vocoder_dsp"
