@@ -258,10 +258,12 @@ def main():
                 {
                     "Tab": 1, "SubTab": 1, "Bank Direction": "Column",
                     "Q-Links": make_qlink_dict([
-                        [2, 3, 11, 12],   # Source, Bus, Mod Drive, Auto Level
-                        [4, 5, 6, 7],     # Bands, Formant, Focus/Q, Tilt
-                        [8, 9, 10, 13],   # Attack, Release, Sibilance, Mod Gate
-                        [14, 15, 1, 0],   # Stereo, Ensemble, Wet/Dry, Output
+                        # One Q-Link screen 1-16 = columns top-to-bottom, left-to-right.
+                        # Same order as the panel sections (top row, then bottom row).
+                        [2, 3, 11, 12],   # 1-4  Source, Send Bus, Mod Drive, Auto Level
+                        [4, 5, 6, 7],     # 5-8  Bands, Formant, Focus/Q, Tilt
+                        [8, 9, 13, 14],   # 9-12 Attack, Release, Mod Gate, Stereo
+                        [10, 15, 0, 1],   # 13-16 Sibilance, Ensemble, Output, Wet/Dry (Balance)
                     ]),
                 },
                 {

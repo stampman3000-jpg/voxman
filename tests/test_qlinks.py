@@ -40,8 +40,8 @@ class QLinkTests(unittest.TestCase):
         self.assertEqual(banks(screen[0]["Q-Links"]), [
             [2, 3, 11, 12],
             [4, 5, 6, 7],
-            [8, 9, 10, 13],
-            [14, 15, 1, 0],
+            [8, 9, 13, 14],
+            [10, 15, 0, 1],
         ])
         self.assertEqual(banks(screen[1]["Q-Links"]), [
             [16, 19, -1, -1],

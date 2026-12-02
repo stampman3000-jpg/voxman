@@ -56,7 +56,7 @@ On the MPC One, the Q-Link button cycles four columns. In Program Mode, the four
 
 ### Voxman Screen Mode
 
-1. **Voxman** — Source, Bus, Mod Drive, Auto Level; Bands, Formant, Focus/Q, Tilt; Attack, Release, Sibilance, Mod Gate; Stereo, Ensemble, Wet/Dry, Output
+1. **Voxman** — Source, Send Bus, Mod Drive, Auto Level; Bands, Formant, Focus/Q, Tilt; Attack, Release, Mod Gate, Stereo; Sibilance, Ensemble, Output, Wet/Dry (Balance)
 2. **CARRIER** — Int Mode, Detune; Root Note, Brightness; Octave, Int Level; LoCut, Car Drive, HiCut, Vocal Air
 
 ### Voxboy Screen Mode
