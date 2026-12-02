@@ -32,16 +32,23 @@ class QLinkTests(unittest.TestCase):
     def test_voxman_screen_banks(self):
         screen = read_qlinks("vocoder")["Screen Mode Q-Links"]["map"]
         self.assertEqual([(entry["Tab"], entry["SubTab"]) for entry in screen],
-                         [(1, 1), (1, 2), (2, 1)])
+                         [(1, 1), (2, 1)])
         for entry in screen:
-            page = (entry["Tab"], entry["SubTab"])
-            with self.subTest(page=page):
-                links = entry["Q-Links"]
-                self.assertEqual(entry["Bank Direction"], "Column")
-                self.assertEqual(set(links), SLOTS)
-                self.assertEqual({slot for slot, param in links.items() if param == 0},
-                                 {"Q-Link 4"})
-                self.assertTrue(all(0 <= param <= 25 for param in links.values()))
+            links = entry["Q-Links"]
+            self.assertEqual(entry["Bank Direction"], "Column")
+            self.assertEqual(set(links), SLOTS)
+        self.assertEqual(banks(screen[0]["Q-Links"]), [
+            [2, 3, 11, 12],
+            [4, 5, 6, 7],
+            [8, 9, 10, 13],
+            [14, 15, 1, 0],
+        ])
+        self.assertEqual(banks(screen[1]["Q-Links"]), [
+            [16, 19, -1, -1],
+            [17, 20, -1, -1],
+            [18, 21, -1, -1],
+            [24, 22, 25, 23],
+        ])
 
     def test_voxboy_screen_banks(self):
         screen = read_qlinks("carrier_send")["Screen Mode Q-Links"]["map"]

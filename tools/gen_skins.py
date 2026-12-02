@@ -246,7 +246,6 @@ def main():
     ]
     voc_tui = build_plugin_tui([
         ("Voxman",  0, 0, "bg_vocoder.png", m["vocoder"]["page1"]),
-        ("VOC CAR", 0, 1, "bg_vocoder.png", m["vocoder"]["page1"]),
         ("CARRIER", 1, 0, "bg_carrier.png", m["vocoder"]["page2"]),
     ], voc_repl)
 
@@ -266,21 +265,12 @@ def main():
                     ]),
                 },
                 {
-                    "Tab": 1, "SubTab": 2, "Bank Direction": "Column",
-                    "Q-Links": make_qlink_dict([
-                        [16, 17, 18, 19], # Mode, Root, Octave, Detune
-                        [20, 21, 22, 23], # Brightness, Int Level, Car Drive, Vocal Air
-                        [24, 25, 5, 10],  # Lo Cut, Hi Cut, Formant, Sibilance
-                        [14, 15, 1, 0],   # Stereo, Ensemble, Wet/Dry, Output
-                    ]),
-                },
-                {
                     "Tab": 2, "SubTab": 1, "Bank Direction": "Column",
                     "Q-Links": make_qlink_dict([
-                        [16, 17, 18, 19], # Mode, Root, Octave, Detune
-                        [20, 21, 22, 23], # Brightness, Int Level, Car Drive, Vocal Air
-                        [24, 25, 5, 10],  # Lo Cut, Hi Cut, Formant, Sibilance
-                        [14, 15, 1, 0],   # Stereo, Ensemble, Wet/Dry, Output
+                        [16, 19, -1, -1],  # Int Mode, Detune
+                        [17, 20, -1, -1],  # Root Note, Brightness
+                        [18, 21, -1, -1],  # Octave, Int Level
+                        [24, 22, 25, 23],  # LoCut, Car Drive, HiCut, Vocal Air
                     ]),
                 },
             ],

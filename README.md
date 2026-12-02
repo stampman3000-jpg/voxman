@@ -11,7 +11,7 @@
 Licensed under the **MIT License** — see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 
 ## Package Contents
-- **`Stampman3000 - VST - Voxman`**: Insert effect on your vocal, drum loop, or modulator track (42 parameters, 16 factory presets, 100% hardware Q-Link sub-tab coverage).
+- **`Stampman3000 - VST - Voxman`**: Insert effect on your vocal, drum loop, or modulator track (42 parameters, 16 factory presets, one Q-Link page per screen).
 - **`Stampman3000 - VST - Voxboy`**: Insert effect on your external synth, pad, or audio carrier track — streams float32 audio over 4 selectable buses directly into **Voxman**, with a hardware **`Track Out: Thru | Mute`** send-only rocker switch.
 
 ## Key Features
@@ -24,7 +24,7 @@ Licensed under the **MIT License** — see [LICENSE](LICENSE) and [NOTICE.md](NO
 - **Lock-Free Float32 Shared-Memory Sidechain (`CarrierLink.h`):**
   - Uses direct `/dev/shm` lock-free float32 slots with exact 1-block `samplePos` lock during playback plus automatic live fallback when stopped or looping.
 - **1979 Walnut-Cheek Hardware UI (`1280 × 628`)**:
-  - Live 12-band glowing LED Formant Spectrum Analyzer, tactile vertical faders, silver-cap fluted knobs, and Q-Link sub-tab toggling (`Voxman ↔ VOC CAR` under Key 1, `CARRIER` on Key 2).
+  - Live 12-band glowing LED Formant Spectrum Analyzer, tactile vertical faders, silver-cap fluted knobs, and one Q-Link page per screen (`Voxman` on Key 1, `CARRIER` on Key 2).
 
 ## Measured MPC One (Gen1 ARMv7 Cortex-A17) CPU Usage (`44.1 kHz / 128 frames`)
 | Mode | Avg (µs) | MPC One Core % |
@@ -54,7 +54,19 @@ On the MPC One, the Q-Link button cycles four columns. In Program Mode, the four
 3. **Unassigned**
 4. **Unassigned**
 
-Screen Mode follows the active tab or sub-tab. Version 1.0.1 preserves parameter indices and the sound of existing presets and projects.
+### Voxman Screen Mode
+
+1. **Voxman** — Source, Bus, Mod Drive, Auto Level; Bands, Formant, Focus/Q, Tilt; Attack, Release, Sibilance, Mod Gate; Stereo, Ensemble, Wet/Dry, Output
+2. **CARRIER** — Int Mode, Detune; Root Note, Brightness; Octave, Int Level; LoCut, Car Drive, HiCut, Vocal Air
+
+### Voxboy Screen Mode
+
+1. **Send** — Send Bus, Track Out (Thru/Mute), Send Gain, Brighten (Tilt)
+2. **Drive** — Harmonics on the first knob
+3. **Unassigned**
+4. **Unassigned**
+
+Screen Mode follows the active tab. Each tab has one Q-Link page: the 16 Voxman knobs fit on Key 1, and the 10 carrier knobs fit on Key 2 with six slots left empty. Version 1.0.1 preserves parameter indices and the sound of existing presets and projects.
 
 ## Building & Testing
 ```bash
