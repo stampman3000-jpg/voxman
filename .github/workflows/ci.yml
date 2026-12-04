@@ -1,0 +1,80 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check packages
+    runs-on: ubuntu-latest
+    env:
+      MPC_SDK_REV: febd2ca5bd9eb16c4a412837196e145566bc981b
+      OPEN_MPC_REV: ae79864450f820d5af8d365cce976b0a6c7fdfb6
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/mpc-ci-deps/sdk/.git
+            ${{ runner.temp }}/mpc-ci-deps/open-mpc/.git
+          key: mpc-ci-git-${{ env.MPC_SDK_REV }}-${{ env.OPEN_MPC_REV }}
+
+      - name: Check out the pinned SDK and Open MPC tools
+        shell: bash
+        run: |
+          fetch_pin() {
+            local tree="$1" url="$2" revision="$3"
+            mkdir -p "$tree"
+            git -C "$tree" init --quiet
+            if ! git -C "$tree" cat-file -e "$revision^{commit}" 2>/dev/null; then
+              git -C "$tree" fetch --depth=1 --no-tags "$url" "$revision"
+            fi
+            git -C "$tree" checkout --quiet --force --detach "$revision"
+          }
+          sdk="$RUNNER_TEMP/mpc-ci-deps/sdk"
+          open_mpc="$RUNNER_TEMP/mpc-ci-deps/open-mpc"
+          fetch_pin "$sdk" https://github.com/inmusic-software/mpc-plugin-builder-sdk.git "$MPC_SDK_REV"
+          fetch_pin "$open_mpc" https://github.com/open-mpc/mpc-vst-plugins.git "$OPEN_MPC_REV"
+          echo "MPC_SDK=$sdk" >> "$GITHUB_ENV"
+          echo "OPEN_MPC=$open_mpc" >> "$GITHUB_ENV"
+
+      - name: Run host tests
+        run: bash tools/run_tests.sh
+
+      - name: Install Pillow
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/mpc-ci-venv"
+          "$RUNNER_TEMP/mpc-ci-venv/bin/python" -m pip install Pillow
+          echo "$RUNNER_TEMP/mpc-ci-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Build ARMv7 and AArch64
+        shell: bash
+        run: |
+          python3 tools/gen_ui_assets.py
+          python3 tools/gen_skins.py
+          python3 "$MPC_SDK/tools/build.py" plugins/vocoder --target all
+          python3 "$MPC_SDK/tools/build.py" plugins/carrier_send --target all
+
+      - name: Package catalogue zips and check releases
+        run: python3 tools/ci_release_check.py --repo stampman3000-jpg/voxman --license MIT plugins/vocoder plugins/carrier_send
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-voxman-${{ github.sha }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 7
