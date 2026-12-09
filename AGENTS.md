@@ -1,5 +1,3 @@
-Global rules: also follow ~/agents/AGENTS.md (Johnny's shared rules for all agents).
-
 # AGENTS.md
 
 Voxman and Voxboy are a public MPC vocoder pair. MIT. `README.md` is the page for people. This file is the map and the rules.
@@ -7,7 +5,7 @@ Voxman and Voxboy are a public MPC vocoder pair. MIT. `README.md` is the page fo
 - Voxman, UID `VXMN`, effect. The vocoder. `plugins/vocoder/`.
 - Voxboy, UID `VXBY`, effect. It sends a carrier into Voxman. `plugins/carrier_send/`.
 
-`plugin.json` in each plugin folder is the identity, including the arm32 and arm64 filenames. Version in both files is `1.0.0`.
+Each plugin's `plugin.json` holds its identity and the arm32 and arm64 filenames. Keep the two versions in step.
 
 ## Layout
 
@@ -16,7 +14,7 @@ Voxman and Voxboy are a public MPC vocoder pair. MIT. `README.md` is the page fo
 - `plugins/vocoder/`, `plugins/carrier_send/` — SDK projects and skins.
 - `tests/test_vocoder_dsp.cpp`, `tests/bench_vocoder.cpp`, `tests/test_vst_link.cpp`.
 - `tools/build_all.sh`, `tools/run_tests.sh`, and the three Python art scripts.
-- `screenshots/`, `docs/previews/`, `tested.json`, `LICENSE`, `NOTICE.md`.
+- `screenshots/`, `tested.json`, `LICENSE`, `NOTICE.md`.
 
 ## Build and test
 
@@ -41,10 +39,11 @@ bash tools/run_tests.sh
 
 ## Release
 
-Tag `v1.0.0` is already published.
-
-- Ship both plugins, each with arm32 and arm64, from `tools/build_all.sh`.
+- Build both plugins with `tools/build_all.sh`. To produce the per-arch catalogue zips and run the layout checks, point `OPEN_MPC` at the Open MPC checkout and run `python3 tools/ci_release_check.py --repo stampman3000-jpg/voxman --license MIT plugins/vocoder plugins/carrier_send`.
+- Before packaging, inspect the staged `Plugin Skins/browser_images/soundsmode.png` for each plugin. Generate and commit a matching 270 × 110 PNG tile change if the tile is missing or stale. Check it is in each applicable archive. Keep tile-only changes out of releases and catalogue PRs.
+- For folder-only MPC deploy zips, package each built SDK plugin folder separately for Gen1 with `file32` only and Gen2 with `file64` only. Keep numeric `X.Y.Z` and the original four-character UID in `plugin.json`. Keep `.sh` and `.DS_Store` out of the zips.
 - Do not commit `dist/`, `build/`, `build_tests/`, `*.zip`, `*.so`, or `*.dylib`.
 - Never delete, replace, or re-upload a published release zip. A fix is a new version beside the old one, tagged on the commit that built it.
-- A catalogue listing also follows the shared rules, including Gen2 in `pluginList-arm-64bit`.
+- Catalogue releases need public source, documented build flags and both architectures. Use `pluginList-arm-64bit` for Gen2 legacy registration.
+- Ask Johnny before MPC access, pushes, remote changes, tags, releases, PRs or any public action.
 - This repo is public. No home address, no personal email, no private files. Commits are `Stampman3000 <stampman3000@gmail.com>`. Do not rewrite history.
