@@ -2,13 +2,24 @@
   "name": "Voxboy",
   "manufacturer": "Stampman3000",
   "uid": "VXBY",
-  "version": "1.0.1",
+  "version": "1.1.0",
+  "sdk-version": "1.2",
   "kind": "effect",
+  "shortName": "Voxboy",
   "category": "Effect",
   "numInputs": 2,
   "numOutputs": 2,
   "description": "Voxboy — Lock-free float32 sidechain carrier transmitter companion for Voxman (4 buses, Thru/Mute send-only mode, gain, harmonic brighten & drive).",
   "file32": "VST/voxboy-arm32.so",
   "file64": "VST/voxboy-arm64.so",
+  "knobs": [
+    {"parameter": 0, "label": "Gain"},
+    {"parameter": 1, "label": "Send Bus"},
+    {"parameter": 2, "label": "TrackOut"}
+  ],
+  "shiftKnobs": [
+    {"parameter": 3, "label": "Brighten"},
+    {"parameter": 4, "label": "Harmonic"}
+  ],
   "license": "MIT"
 }

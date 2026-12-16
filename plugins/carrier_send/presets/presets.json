@@ -1,0 +1,52 @@
+{
+  "presets": [
+    {
+      "number": 1,
+      "folder": "Factory",
+      "name": "Bus 1 Thru (Default)",
+      "values": {
+        "gain": 0.0,
+        "bus": "Bus 1",
+        "mon": "Thru",
+        "tilt": 25.0,
+        "drive": 0.0
+      }
+    },
+    {
+      "number": 2,
+      "folder": "Factory",
+      "name": "Bus 1 Send Only (Mute)",
+      "values": {
+        "gain": 3.0,
+        "bus": "Bus 1",
+        "mon": "Mute",
+        "tilt": 40.0,
+        "drive": 20.0
+      }
+    },
+    {
+      "number": 3,
+      "folder": "Factory",
+      "name": "Warm Pad Brightener",
+      "values": {
+        "gain": 4.0,
+        "bus": "Bus 1",
+        "mon": "Mute",
+        "tilt": 75.0,
+        "drive": 45.0
+      }
+    },
+    {
+      "number": 4,
+      "folder": "Factory",
+      "name": "Bus 2 Send Only (Mute)",
+      "values": {
+        "gain": 3.0,
+        "bus": "Bus 2",
+        "mon": "Mute",
+        "tilt": 40.0,
+        "drive": 20.0
+      }
+    }
+  ]
+}

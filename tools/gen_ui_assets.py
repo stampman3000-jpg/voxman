@@ -254,8 +254,8 @@ def build_vocoder_page1():
 
     # Top Header Strip
     draw_vp330_badge(img, dr, 42, 20, "Voxman", "VOCODER PLUS • 20-BAND 4-POLE")
-    draw_recessed_window(img, 42, 74, 240, 36, radius=4)
-    draw_text(img, "MOD", 310 * SS, 80 * SS, 10, fill=CREAM_DIM, bold=True)
+    draw_recessed_window(img, 42, 72, 248, 40, radius=4)
+    draw_text(img, "MOD", 316 * SS, 80 * SS, 10, fill=CREAM_DIM, bold=True)
 
     # Center: Live 12-Band Vintage Formant Spectrum Analyzer (smoked glass + warm chrome bezel)
     draw_recessed_window(img, 344, 18, 548, 102, radius=6, bg=(12, 11, 10, 255), rim=(134, 126, 112, 255))
@@ -305,21 +305,21 @@ def build_vocoder_page1():
         (13, "mod_gate", 804, y_knob, 66, "knob_rol_pot.png",  65, "MOD GATE",  "pot", None, -135, 135, CREAM),
         (14, "stereo",   928, y_knob, 66, "knob_rol_pot.png",  65, "STEREO",    "pot", None, -135, 135, CREAM),
 
-        (0,  "output",   1123, y_knob, 72, "knob_rol_big_pot.png", 65, "OUTPUT LEVEL", "bipolar",
+        (0,  "output",   1123, y_knob, 72, "knob_rol_big_pot_72.png", 65, "OUTPUT LEVEL", "bipolar",
          [(0.0, "-12"), (0.5, "0"), (1.0, "+12")], -135, 135, ROL_CREAM_B),
     ]
 
-    # Vertical VP-330 Faders (bottom row — authentic sliding Roland caps!)
+    # Vertical VP-330 Faders (bottom row — authentic sliding Roland caps, >= 48px touch width!)
     faders_spec = [
-        (11, "mod_drive", 104, y_fdr, 44, 136, "fader_vp_std.png",    65, "MOD DRIVE", "+24", "-12", False, CREAM),
-        (12, "mod_comp",  242, y_fdr, 44, 136, "fader_vp_std.png",    65, "AUTO LVL",  "10",  "0",   False, CREAM),
+        (11, "mod_drive", 104, y_fdr, 48, 136, "fader_vp_std.png",    65, "MOD DRIVE", "+24", "-12", False, CREAM),
+        (12, "mod_comp",  242, y_fdr, 48, 136, "fader_vp_std.png",    65, "AUTO LVL",  "10",  "0",   False, CREAM),
 
-        (7,  "tilt",      388, y_fdr, 44, 136, "fader_vp_std.png",    65, "TILT",      "+",   "-",   True,  ROL_ORANGE),
-        (8,  "attack",    522, y_fdr, 44, 136, "fader_vp_std.png",    65, "ATTACK",    "80",  "1ms", False, CREAM),
-        (9,  "release",   656, y_fdr, 44, 136, "fader_vp_std.png",    65, "RELEASE",   "800", "15",  False, CREAM),
+        (7,  "tilt",      388, y_fdr, 48, 136, "fader_vp_std.png",    65, "TILT",      "+",   "-",   True,  ROL_ORANGE),
+        (8,  "attack",    522, y_fdr, 48, 136, "fader_vp_std.png",    65, "ATTACK",    "80",  "1ms", False, CREAM),
+        (9,  "release",   656, y_fdr, 48, 136, "fader_vp_std.png",    65, "RELEASE",   "800", "15",  False, CREAM),
 
-        (10, "sibilance", 804, y_fdr, 44, 136, "fader_vp_orange.png", 65, "SIBILANCE", "10",  "0",   False, ROL_OCHRE),
-        (15, "ensemble",  928, y_fdr, 44, 136, "fader_vp_teal.png",   65, "ENSEMBLE",  "ON",  "OFF", False, ROL_TEAL),
+        (10, "sibilance", 804, y_fdr, 48, 136, "fader_vp_orange.png", 65, "SIBILANCE", "10",  "0",   False, ROL_OCHRE),
+        (15, "ensemble",  928, y_fdr, 48, 136, "fader_vp_teal.png",   65, "ENSEMBLE",  "ON",  "OFF", False, ROL_TEAL),
 
         (1,  "wet",       1123, y_fdr, 54, 144, "fader_vp_master.png", 65, "BALANCE", "VOCODER", "DIRECT", False, ROL_ORANGE),
     ]
@@ -340,13 +340,13 @@ def build_vocoder_page1():
         })
 
     leds = [
-        {"param": 39, "id": "led_mod",  "cx": 310, "cy": 100, "w": 22, "h": 22, "strip": "led_mod_4.png",  "frames": 4},
+        {"param": 39, "id": "led_mod",  "cx": 316, "cy": 100, "w": 22, "h": 22, "strip": "led_mod_4.png",  "frames": 4},
         {"param": 38, "id": "led_link", "cx": 1222, "cy": 34, "w": 22, "h": 22, "strip": "led_link_4.png", "frames": 4},
     ]
 
     labels = [
-        {"param": 41, "id": "stat_info", "x": 46,  "y": 76, "w": 232, "h": 32, "size": 17, "color": "ffeee7d6"},
-        {"param": 40, "id": "stat_link", "x": 918, "y": 58, "w": 314, "h": 48, "size": 21, "color": "ff42d48c"},
+        {"param": 41, "id": "stat_info", "x": 46,  "y": 74, "w": 240, "h": 36, "size": 22, "color": "ffeee7d6"},
+        {"param": 40, "id": "stat_link", "x": 918, "y": 58, "w": 314, "h": 48, "size": 22, "color": "ff42d48c"},
     ]
 
     out = img.resize((W, H), Image.LANCZOS).convert("RGB")
@@ -389,12 +389,12 @@ def build_vocoder_page2():
     ]
 
     faders_spec = [
-        (19, "car_detune", 166, y_fdr, 44, 136, "fader_vp_std.png",    65, "DETUNE",     "10", "0", False, CREAM),
-        (20, "car_bright", 404, y_fdr, 44, 136, "fader_vp_std.png",    65, "BRIGHTNESS", "10", "0", False, CREAM),
-        (21, "car_level",  642, y_fdr, 44, 136, "fader_vp_teal.png",   65, "INT LEVEL",  "10", "0", False, ROL_TEAL),
+        (19, "car_detune", 166, y_fdr, 48, 136, "fader_vp_std.png",    65, "DETUNE",     "10", "0", False, CREAM),
+        (20, "car_bright", 404, y_fdr, 48, 136, "fader_vp_std.png",    65, "BRIGHTNESS", "10", "0", False, CREAM),
+        (21, "car_level",  642, y_fdr, 48, 136, "fader_vp_teal.png",   65, "INT LEVEL",  "10", "0", False, ROL_TEAL),
 
-        (22, "car_drive",  900,  y_fdr, 44, 136, "fader_vp_orange.png", 65, "CAR DRIVE", "10", "0", False, ROL_ORANGE),
-        (23, "enhance",    1124, y_fdr, 44, 136, "fader_vp_orange.png", 65, "VOCAL AIR", "10", "0", False, ROL_OCHRE),
+        (22, "car_drive",  900,  y_fdr, 48, 136, "fader_vp_orange.png", 65, "CAR DRIVE", "10", "0", False, ROL_ORANGE),
+        (23, "enhance",    1124, y_fdr, 48, 136, "fader_vp_orange.png", 65, "VOCAL AIR", "10", "0", False, ROL_OCHRE),
     ]
 
     controls = []
@@ -413,8 +413,8 @@ def build_vocoder_page2():
         })
 
     labels = [
-        {"param": 41, "id": "stat_info_p2", "x": 650, "y": 28, "w": 248, "h": 40, "size": 17, "color": "ffeee7d6"},
-        {"param": 40, "id": "stat_link_p2", "x": 922, "y": 28, "w": 310, "h": 40, "size": 19, "color": "ff42d48c"},
+        {"param": 41, "id": "stat_info_p2", "x": 650, "y": 28, "w": 248, "h": 40, "size": 22, "color": "ffeee7d6"},
+        {"param": 40, "id": "stat_link_p2", "x": 922, "y": 28, "w": 310, "h": 40, "size": 22, "color": "ff42d48c"},
     ]
 
     out = img.resize((W, H), Image.LANCZOS).convert("RGB")
@@ -762,19 +762,18 @@ def main():
     voc_strips = {
         "knob_rol_pot.png":        make_knob_strip(66, 65, -135, 135),
         "knob_rol_4way.png":       make_knob_strip(66, 4,  -65,  65,  selector=True),
-        "knob_rol_big_pot.png":    make_knob_strip(72, 65, -135, 135),
+        "knob_rol_big_pot_72.png": make_knob_strip(72, 65, -135, 135),
+        "knob_rol_big_pot.png":    make_knob_strip(78, 65, -135, 135),
         "knob_rol_5way_big.png":   make_knob_strip(78, 5,  -95,  95,  selector=True),
         "knob_rol_12way_big.png":  make_knob_strip(78, 12, -140, 140, selector=True),
-        "fader_vp_std.png":        make_vp_fader_strip(44, 136, 65, stripe_col=CREAM),
-        "fader_vp_orange.png":     make_vp_fader_strip(44, 136, 65, stripe_col=(244, 132, 58, 255)),
-        "fader_vp_teal.png":       make_vp_fader_strip(44, 136, 65, stripe_col=(92, 206, 218, 255)),
+        "fader_vp_std.png":        make_vp_fader_strip(48, 136, 65, stripe_col=CREAM),
+        "fader_vp_orange.png":     make_vp_fader_strip(48, 136, 65, stripe_col=(244, 132, 58, 255)),
+        "fader_vp_teal.png":       make_vp_fader_strip(48, 136, 65, stripe_col=(92, 206, 218, 255)),
         "fader_vp_master.png":     make_vp_fader_strip(54, 144, 65, stripe_col=(244, 132, 58, 255)),
         "meter_bar_8.png":         make_meter_bar_strip(30, 64, 8),
         "led_mod_4.png":           make_led_strip(22, [(52, 24, 22, False), (74, 202, 128, True), (238, 178, 56, True), (238, 66, 52, True)]),
         "led_link_4.png":          make_led_strip(22, [(78, 28, 24, False), (238, 172, 56, True), (62, 218, 138, True), (82, 206, 232, True)]),
     }
-    # Page 2 uses 48x142 faders + 78px big pot — render exact sizes for crisp 1:1 display!
-    voc_strips["knob_rol_big_pot.png"] = make_knob_strip(78, 65, -135, 135)
     for name, im in voc_strips.items():
         im.save(os.path.join(VOC_SKIN, name))
 

@@ -25,22 +25,44 @@ Licensed under the **MIT License** — see [LICENSE](LICENSE) and [NOTICE.md](NO
 - **Built-In Internal Carrier (`Auto | External | Internal | Both`):**
   - **`Auto` (default):** Automatically locks onto **Voxboy** on matching bus (`1–4`), and seamlessly falls back to the built-in **Saw Stack / VP Strings / Major 7th / Minor 9th / Pitch-Tracked Robot** carrier when no send is active.
 - **Lock-Free Float32 Shared-Memory Sidechain (`CarrierLink.h`):**
-  - Uses direct `/dev/shm` lock-free float32 slots with exact 1-block `samplePos` lock during playback plus automatic live fallback when stopped or looping.
-- **1979 Walnut-Cheek Hardware UI (`1280 × 628`)**:
-  - Live 12-band glowing LED Formant Spectrum Analyzer, tactile vertical faders, silver-cap fluted knobs, and one Q-Link page per screen (`Voxman` on Key 1, `CARRIER` on Key 2).
+  - Uses direct `/dev/shm` (Linux/MPC) or `/tmp` (macOS) lock-free float32 slots with exact 1-block `samplePos` lock during playback plus automatic live fallback when stopped or looping.
+- **1979 Walnut-Cheek Hardware UI (`1280 × 628`) + Desktop Popout (`GUI-Popout.json`)**:
+  - Live 12-band glowing LED Formant Spectrum Analyzer, tactile vertical faders, silver-cap fluted knobs, one Q-Link page per screen (`Voxman` on Key 1, `CARRIER` on Key 2), MPC desktop popout windows, and MPC Sample Knob FX mappings.
 
 ## Install and patch it up
 
 On **MPC OS 3.10.1 or later**, turn on **Enable Enhancements** and **External Plugin Support** in **Preferences → Enhancements**. Install Voxman and, if you want a carrier send, Voxboy from the OpenMPC Plugin Manager. [Voxman catalogue page](https://open-mpc.github.io/p/voxman.html) · [Voxboy catalogue page](https://open-mpc.github.io/p/voxboy.html) · [Plugin Manager setup](https://open-mpc.github.io/install.html)
 
-For a manual install, download **1.0.1**. Choose the `-mpc-armv7.zip` assets for **Gen1** or the `-mpc-aarch64.zip` assets for **Gen2**. Copy the whole Voxman and Voxboy folders you want from `portable/` into `VST2 Plugins` at the root of the drive. [Voxman & Voxboy 1.0.1](https://github.com/stampman3000-jpg/voxman/releases/tag/v1.0.1)
+For a manual install, download **1.1.0**. Choose the `-mpc-armv7.zip` assets for **Gen1** or the `-mpc-aarch64.zip` assets for **Gen2**. Copy the whole Voxman and Voxboy folders you want from `portable/` into `VST2 Plugins` at the root of the drive. [Voxman & Voxboy 1.1.0](https://github.com/stampman3000-jpg/voxman/releases/tag/v1.1.0)
 
 1. Put **Voxman** on the vocal or drum track. Set **Source** to **Auto** to hear the internal carrier.
 2. To use a separate carrier, put **Voxboy** on the synth or audio track and choose the same **Send Bus** on both plugins. **Track Out → Mute** lets you hear just the vocoded result.
 
+Both effects also include **MPC Sample Knob FX** mappings (`knobs` and `shiftKnobs`) for MPC Sample firmware v1.4.0 or later.
+
+## Mac desktop (advanced)
+
+Requires **MPC desktop software 3.10.2 or later**. Copy the `Stampman3000 - VST - Voxman` folder (and `Stampman3000 - VST - Voxboy` if you want the external carrier send) from `portable/` in the release zip — or from the combined SDK zip — into `MPC 3/VST2 Plugins` inside your Documents folder.
+
+The macOS desktop bundles are **unsigned / unnotarized** (the Apple silicon bundles carry only a linker ad-hoc signature, and the Intel bundles are unsigned). Only do this for plugins you trust — remove the macOS quarantine attribute in Terminal before opening MPC Desktop:
+
+```sh
+xattr -dr com.apple.quarantine "<your Documents folder>/MPC 3/VST2 Plugins/Stampman3000 - VST - Voxman"
+xattr -dr com.apple.quarantine "<your Documents folder>/MPC 3/VST2 Plugins/Stampman3000 - VST - Voxboy"
+```
+
+If Apple silicon ever rejects a local copy for a missing code signature, apply an ad-hoc signature to the trusted copy:
+
+```sh
+codesign --force --sign - "<your Documents folder>/MPC 3/VST2 Plugins/Stampman3000 - VST - Voxman/VST/macOS-arm64/Voxman.vst"
+codesign --force --sign - "<your Documents folder>/MPC 3/VST2 Plugins/Stampman3000 - VST - Voxboy/VST/macOS-arm64/Voxboy.vst"
+```
+
+On macOS, `CarrierLink.h` maps `/tmp/mpc_vocoder_carrier_v2` via POSIX `mmap(MAP_SHARED)` so **Voxboy → Voxman** carrier linking works across both plugins; when no Voxboy is sending, **Auto** falls back seamlessly to the internal carrier. Factory presets are shipped as `.xpl` files in each plugin's `Presets/` folder (16 for Voxman, 4 for Voxboy). Existing projects saved with a VST state chunk recall their exact settings.
+
 ### Compatibility
 
-Both **1.0.0** plugins were tested on a Gen1 **MPC One running MPC OS 3.10.1**. The **1.0.1** update rearranges Q-Links. Both generations have release archives, and the hardware log records the Gen1 runs. [Hardware test log](tested.json)
+Both **1.0.0** plugins were tested on a Gen1 **MPC One running MPC OS 3.10.1**. The **1.0.1** update rearranged Q-Links, and **1.1.0** migrates to MPC Plugin Builder SDK 1.2 (Factory `.xpl` presets, Mac desktop builds and popout UIs, MPC Sample Knob FX mappings). Hardware and MPC Desktop runs for 1.1.0 are pending. [Hardware test log](tested.json)
 
 ## Measured MPC One (Gen1 ARMv7 Cortex-A17) CPU Usage (`44.1 kHz / 128 frames`)
 | Mode | Avg (µs) | MPC One Core % |
@@ -86,9 +108,10 @@ Screen Mode follows the active tab. Each tab has one Q-Link page: the 16 Voxman 
 
 ## Building & Testing
 
-Set `MPC_SDK` to a checkout of the Akai MPC Plugin Builder SDK. [SDK source](https://github.com/inmusic-software/mpc-plugin-builder-sdk)
+Set `MPC_SDK` to a checkout of the Akai MPC Plugin Builder SDK **1.2** (`v1.2`). [SDK source](https://github.com/inmusic-software/mpc-plugin-builder-sdk)
 
 ```bash
+export MPC_SDK=/path/to/mpc-plugin-builder-sdk-1.2
 bash tools/build_all.sh
 bash tools/run_tests.sh
 ```

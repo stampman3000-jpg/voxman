@@ -63,13 +63,19 @@ public:
     VocoderPlugin() : mpc::Plugin (makeInfo()), engine_ (std::make_unique<VocoderEngine>())
     {
         registerParams();
-        registerPresets();
 
         reader_.init (mapCarrierShm());
         for (auto& d : uiDirty_) d.store (false, std::memory_order_relaxed);
         for (auto& m : meterAtomic_) m.store (0, std::memory_order_relaxed);
 
-        setProgram (0);
+        // Apply startup sound ("Classic Talk (Auto)") while keeping parameter defaults identical to 1.0.1.
+        storeParamQuiet (P_FOCUS,      58.0f);
+        storeParamQuiet (P_SIBILANCE,  58.0f);
+        storeParamQuiet (P_STEREO,     42.0f);
+        storeParamQuiet (P_CAR_BRIGHT, 78.0f);
+        storeParamQuiet (P_CAR_LEVEL,  82.0f);
+        storeParamQuiet (P_ENHANCE,    50.0f);
+
         worker_ = std::thread ([this] { uiWorkerLoop(); });
     }
 
@@ -85,7 +91,7 @@ public:
         info.name         = "Voxman";
         info.vendor       = "Stampman3000";
         info.uniqueId     = MPC_FOURCC ('V', 'X', 'M', 'N');
-        info.version      = 1001;
+        info.version      = 1100;
         info.isInstrument = false;
         info.numInputs    = 2;
         info.numOutputs   = 2;
@@ -168,7 +174,7 @@ public:
             const char* pname = programName (currentProgram());
             static const int kBandTbl[4] = { 8, 12, 16, 20 };
             const int nb = kBandTbl[std::max (0, std::min (3, getInt (P_BANDS)))];
-            std::snprintf (buf, sizeof (buf), "%.18s | %d BAND", pname ? pname : "Voxman", nb);
+            std::snprintf (buf, sizeof (buf), "%.18s | %d BAND", (pname && pname[0]) ? pname : "Voxman", nb);
             out = buf;
             return true;
         }
@@ -371,29 +377,6 @@ private:
         addNonAuto (intParam ("led_mod",  "Mod LED",  0, 3, 0));
         addNonAuto (intParam ("stat_lnk", "Link",     0, 999, 0));
         addNonAuto (intParam ("stat_inf", "Info",     0, 999, 0));
-    }
-
-    void registerPresets()
-    {
-        // Order: 0..25 musical params (telemetry params 26..41 are never overwritten by presets!)
-        // { out, wet, src, bus, bands, form, focus, tilt, att, rel, sib, mDrv, mCmp, mGate, stereo, ens,
-        //   cMode, cRoot, cOct, cDet, cBrt, cLvl, cDrv, enh, cHp, cLp }
-        addProgram ("Classic Talk (Auto)",   { 0, 100, 0, 0, 2,  0.0f, 58,  25,  6,  65, 58,  6, 65, 15, 42, 35,  1, 0, 2, 40, 78, 82, 35, 50,  80, 12000 });
-        addProgram ("External Only (Bus 1)", { 0, 100, 1, 0, 2,  0.0f, 60,  30,  5,  55, 60,  8, 70, 15, 45, 25,  1, 0, 2, 40, 78, 82, 40, 55,  80, 12500 });
-        addProgram ("330 Strings",  { 0, 100, 2, 0, 1,  0.0f, 50,  15,  8,  95, 50,  6, 70, 15, 65, 65,  1, 0, 2, 45, 72, 85, 30, 45,  85, 11000 });
-        addProgram ("Daft Robot (Auto)",     { 1, 100, 0, 0, 2, -1.5f, 75,  35,  3,  38, 65,  8, 75, 20, 30, 20,  4, 0, 2, 20, 90, 85, 55, 60, 100, 13000 });
-        addProgram ("House Minor9 (Int)",    { 0, 100, 2, 0, 2,  0.0f, 55,  20,  6,  75, 52,  6, 70, 15, 70, 50,  3, 9, 2, 50, 80, 85, 35, 50,  90, 12000 });
-        addProgram ("Lush Maj7 Choir (Int)", { 0, 100, 2, 0, 2,  1.5f, 48,  20, 12, 130, 45,  6, 65, 15, 80, 75,  2, 0, 2, 55, 75, 85, 25, 50,  90, 11500 });
-        addProgram ("20-Band HD Vocal",      { 0, 100, 0, 0, 3,  0.0f, 62,  35,  4,  50, 68,  8, 75, 15, 50, 25,  0, 0, 2, 35, 85, 80, 35, 65,  85, 13500 });
-        addProgram ("8-Band Vintage Grit",   { 1, 100, 0, 0, 0,  0.0f, 68,  10,  7,  80, 40,  8, 70, 15, 35, 40,  0, 0, 1, 45, 70, 85, 65, 35,  70,  9000 });
-        addProgram ("Thick Hybrid (Both)",   { 0, 100, 3, 0, 2,  0.0f, 55,  25,  6,  70, 55,  6, 65, 15, 60, 45,  0, 0, 1, 55, 78, 65, 45, 50,  75, 12000 });
-        addProgram ("Deep Baritone Formant", { 1, 100, 0, 0, 2, -6.0f, 65, -15,  6,  70, 50,  7, 70, 15, 45, 35,  0, 0, 1, 40, 85, 85, 50, 40,  60, 11000 });
-        addProgram ("Bright Formant Shift",  { 0, 100, 0, 0, 2, +5.5f, 60,  30,  5,  55, 60,  6, 70, 15, 55, 45,  1, 0, 2, 45, 80, 85, 30, 55, 100, 13500 });
-        addProgram ("Drum Loop Slicer",      { 1, 100, 0, 0, 2,  0.0f, 72,  20,  1,  28, 75,  6, 55, 22, 60, 15,  0, 0, 1, 50, 92, 85, 55, 55,  65, 13500 });
-        addProgram ("Metallic Percussive",   { 1, 100, 0, 0, 3, +3.0f, 88,  45,  1,  22, 80,  7, 60, 25, 75, 10,  4, 5, 2, 35, 95, 85, 70, 60, 120, 14000 });
-        addProgram ("Whisper Ghost Air",     { 1, 100, 0, 0, 2, +2.0f, 52,  55, 10, 110, 95, 10, 80, 10, 85, 60,  1, 0, 3, 60, 85, 60, 20, 75, 200, 14000 });
-        addProgram ("Sennheiser Wide",       { 0, 100, 0, 0, 3,  0.0f, 64,  25,  6,  65, 58,  7, 70, 15, 95, 40,  1, 0, 2, 40, 82, 82, 35, 55,  80, 12500 });
-        addProgram ("Mono Pitch Robot (Int)",{ 1, 100, 2, 0, 2,  0.0f, 78,  30,  3,  35, 62,  8, 80, 18, 10, 15,  4, 0, 2, 10, 88, 90, 60, 60,  90, 13000 });
     }
 
     void storeParamQuiet (int idx, float plain)

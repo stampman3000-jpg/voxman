@@ -2,13 +2,25 @@
   "name": "Voxman",
   "manufacturer": "Stampman3000",
   "uid": "VXMN",
-  "version": "1.0.1",
+  "version": "1.1.0",
+  "sdk-version": "1.2",
   "kind": "effect",
+  "shortName": "Voxman",
   "category": "Effect",
   "numInputs": 2,
   "numOutputs": 2,
   "description": "Voxman — 8/12/16/20-band 4-pole TPT vocoder with lock-free Voxboy carrier sidechain, sibilance clarity, formant shift, internal string/chord carrier, and BBD ensemble chorus.",
   "file32": "VST/voxman-arm32.so",
   "file64": "VST/voxman-arm64.so",
+  "knobs": [
+    {"parameter": 1, "label": "Wet/Dry"},
+    {"parameter": 5, "label": "Formant"},
+    {"parameter": 15, "label": "Ensemble"}
+  ],
+  "shiftKnobs": [
+    {"parameter": 6, "label": "Focus/Q"},
+    {"parameter": 10, "label": "Sibil."},
+    {"parameter": 2, "label": "Source"}
+  ],
   "license": "MIT"
 }

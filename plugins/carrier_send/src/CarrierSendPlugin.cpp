@@ -49,12 +49,6 @@ public:
         addNonAuto (intParam ("led",   "Active", 0, 2, 0));
         addNonAuto (intParam ("stat",  "Status", 0, 999, 0));
 
-        // 4 clean factory presets
-        addProgram ("Bus 1 Thru (Default)",   { 0.0f, 0.0f, 0.0f, 25.0f,  0.0f });
-        addProgram ("Bus 1 Send Only (Mute)", { 3.0f, 0.0f, 1.0f, 40.0f, 20.0f });
-        addProgram ("Warm Pad Brightener",    { 4.0f, 0.0f, 1.0f, 75.0f, 45.0f });
-        addProgram ("Bus 2 Send Only (Mute)", { 3.0f, 1.0f, 1.0f, 40.0f, 20.0f });
-
         writer_.init (mapCarrierShm());
         for (auto& d : uiDirty_) d.store (false, std::memory_order_relaxed);
         worker_ = std::thread ([this] { uiWorkerLoop(); });
@@ -72,7 +66,7 @@ public:
         info.name         = "Voxboy";
         info.vendor       = "Stampman3000";
         info.uniqueId     = MPC_FOURCC ('V', 'X', 'B', 'Y');
-        info.version      = 1001;
+        info.version      = 1100;
         info.isInstrument = false;
         info.numInputs    = 2;
         info.numOutputs   = 2;

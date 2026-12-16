@@ -11,21 +11,24 @@ Each plugin's `plugin.json` holds its identity and the arm32 and arm64 filenames
 
 - `dsp/VocoderEngine.h` — the band vocoder, sibilance path, internal carrier, chorus.
 - `dsp/CarrierLink.h` — the lock-free float32 sidechain. Voxboy writes, Voxman reads. Buses are 1–4.
-- `plugins/vocoder/`, `plugins/carrier_send/` — SDK projects and skins.
-- `tests/test_vocoder_dsp.cpp`, `tests/bench_vocoder.cpp`, `tests/test_vst_link.cpp`.
-- `tools/build_all.sh`, `tools/run_tests.sh`, and the three Python art scripts.
+- `plugins/vocoder/`, `plugins/carrier_send/` — SDK 1.2 projects, skins (`TUI.json`, `Q-Links.json`, `GUI-Popout.json`), and Factory preset manifests (`presets/presets.json`).
+- `tests/test_vocoder_dsp.cpp`, `tests/bench_vocoder.cpp`, `tests/test_vst_link.cpp`, `tests/test_qlinks.py`.
+- `tools/build_all.sh`, `tools/run_tests.sh`, `tools/ci_release_check.py`, `tools/desktop.py`, and the Python art/skin scripts.
 - `screenshots/`, `tested.json`, `LICENSE`, `NOTICE.md`.
 
 ## Build and test
 
-Set `MPC_SDK` to a checkout of `inmusic-software/mpc-plugin-builder-sdk`. Both scripts stop if `$MPC_SDK/tools/build.py` is missing.
+Set `MPC_SDK` to a checkout of `inmusic-software/mpc-plugin-builder-sdk` **v1.2**. Both scripts stop if `$MPC_SDK/tools/build.py` is missing.
 
 ```bash
+export MPC_SDK=/path/to/mpc-plugin-builder-sdk-1.2
 bash tools/build_all.sh
 bash tools/run_tests.sh
 ```
 
-`build_all.sh` draws the skins, builds both plugins native plus ARM32 plus ARM64, and writes one zip per plugin under `dist/`. The MPC folder names are `Stampman3000 - VST - Voxman` and `Stampman3000 - VST - Voxboy`.
+`build_all.sh` draws the touch skins, builds native libraries, generates `GUI-Popout.json` via `tools/desktop.py`, builds both plugins for native + ARM32 + ARM64 + unsigned `macOS-arm64`/`macOS-intel64` with Factory `.xpl` presets, runs `validate.py --strict`, `presets.py check`, and `preview_ui.py`, and writes combined SDK zips (`--allow-unsigned-desktop`) under `dist/`. The MPC folder names are `Stampman3000 - VST - Voxman` and `Stampman3000 - VST - Voxboy`.
+
+Effects have no Program Edit panel (no `GUI-ProgramEdit.json`) and do not use Sounds mode tiles or Track Edit icons (no `browser_images/`). Factory presets live in `plugins/*/presets/presets.json` and build into `Presets/*.xpl`; do not reintroduce `addProgram` calls.
 
 `run_tests.sh` compiles the DSP test and the bench with `clang++` into `build_tests/`. The two-plugin link test and host_sim run only when `$MPC_SDK/.sdk-tools/host_sim` exists, and they need `plugins/vocoder/build/native/voxman.dylib` and `plugins/carrier_send/build/native/voxboy.dylib`. Without those, a green script has not checked the packaged plugins.
 
@@ -39,8 +42,8 @@ bash tools/run_tests.sh
 
 ## Release
 
-- Build both plugins with `tools/build_all.sh`. To produce the per-arch catalogue zips and run the layout checks, point `OPEN_MPC` at the Open MPC checkout and run `python3 tools/ci_release_check.py --repo stampman3000-jpg/voxman --license MIT plugins/vocoder plugins/carrier_send`.
-- Before packaging, inspect the staged `Plugin Skins/browser_images/soundsmode.png` for each plugin. Generate and commit a matching 270 × 110 PNG tile change if the tile is missing or stale. Check it is in each applicable archive. Keep tile-only changes out of releases and catalogue PRs.
+- Build both plugins with `tools/build_all.sh`. To produce the per-arch Open MPC catalogue zips (with unsigned `macOS-arm64` and `macOS-intel64` bundles injected into `portable/<plugin folder>/` and `SHA256SUMS` refreshed) and run `catalog_check.py --catalog --require-portable`, point `OPEN_MPC` at the Open MPC checkout and run `python3 tools/ci_release_check.py --repo stampman3000-jpg/voxman --license MIT plugins/vocoder plugins/carrier_send`.
+- Effects do not ship `browser_images/soundsmode.png` or `trackedit.png`.
 - For folder-only MPC deploy zips, package each built SDK plugin folder separately for Gen1 with `file32` only and Gen2 with `file64` only. Keep numeric `X.Y.Z` and the original four-character UID in `plugin.json`. Keep `.sh` and `.DS_Store` out of the zips.
 - Do not commit `dist/`, `build/`, `build_tests/`, `*.zip`, `*.so`, or `*.dylib`.
 - Never delete, replace, or re-upload a published release zip. A fix is a new version beside the old one, tagged on the commit that built it.
